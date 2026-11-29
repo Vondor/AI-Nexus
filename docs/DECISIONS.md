@@ -17,7 +17,7 @@ One row per decision. Numbers are handed out by the coordinator and never reused
 | D-006 | 2026-11-29 | Claude builds the app. The app connects Claude, Codex, Gemini, Qwen and a local LLM, lets all of them talk to each other, and every one of them answers one shared questionnaire, including why something does not work for it (`docs/AGENT_QUESTIONNAIRE.md`). | So every agent can join the same way and say what blocks it. Decided by the owner. | owner's request after the interview |
 | D-011 | Reserved | spare number: the coordinator hands it out; the PR that records the decision replaces this row | | |
 | D-007 | 2026-11-29 | A CI check (`Made by an agent`) fails any pull request with a commit that does not name its agent, through an `Agent:` trailer or a known agent's co-author address. The address list is read from the base branch and changing it is a human gate. | The owner asked how to detect a person opening a pull request on their own (D-003). This catches it when it is not hidden on purpose; review and the human gates remain the guard. Made by Claude Code; the owner may reject it in review. | owner's question after the interview |
-| D-008 | Reserved | spare number | | |
+| D-008 | 2026-11-29 | GUI platform order: KDE Plasma first, then GNOME, then Windows, then macOS. | The owner set the order. Decided by the owner. Answers Q-012. | owner's message after the interview |
 | D-009 | Reserved | spare number | | |
 | D-010 | Reserved | spare number | | |
 
@@ -27,12 +27,12 @@ Stack choices the owner did not make. Made by Claude Code on 2026-11-29. Each on
 
 | ID | Area | Proposal | Why | Alternatives |
 |---|---|---|---|---|
-| P-1 | Desktop shell, core | Tauri 2 with a Rust core and a web UI in TypeScript | Small native app on Linux, Windows and macOS; Rust suits the parts that run commands and guard permissions; GPL-compatible licences | Electron (bigger, all TypeScript); Flutter; Qt |
+| P-1 | Desktop shell, core | **Revised for KDE first (D-008): Qt 6 with QML and KDE Kirigami for the GUI, Rust core joined to it through CXX-Qt.** Was: Tauri 2 with a web UI | Qt is KDE's own toolkit, so the app looks and behaves natively on Plasma (theme, file dialogs, notifications, global menu, Wayland). Kirigami is KDE's maintained QML framework and also runs on GNOME, Windows and macOS. Rust stays for the parts that run commands and guard permissions. Licences: Qt and Kirigami are LGPL-3.0, fine with GPL-3.0. Cost: two languages (Rust and QML) and CXX-Qt is younger than Qt itself; fewer ready-made web UI widgets | **Tauri 2:** one web UI everywhere and a big widget ecosystem, but on Linux it renders through WebKitGTK, a GNOME-side engine that does not follow KDE's theme and is slower than the Chromium or WebView2 engines on other platforms; KDE would be its weakest platform, the opposite of D-008. **Qt 6 with C++:** most mature, but loses the Rust core. **GTK 4 with Rust:** native on GNOME, not on KDE. **Electron:** consistent but heavy and not native anywhere |
 | P-2 | Agent connections | One adapter per agent behind one internal interface. Tools via MCP; agents that speak ACP or A2A are reached that way; others through their CLI or API | Several coding agents already speak these protocols, so the app reuses them instead of building its own (owner, I-13) | One custom protocol for all |
 | P-3 | Local LLM | Any OpenAI-compatible local endpoint (for example Ollama or a llama.cpp server), configured per project | Covers most local runners with one adapter | One runner bundled with the app |
 | P-4 | Storage | Each project is a git repository: discussions, posts, decisions and memory exports are plain files in it. The app keeps a SQLite index and its settings outside the repository | The owner wants git behind everything (I-6); plain files stay readable without the app | Database only, git for code only |
 | P-5 | Shared memory | A local memory store owned by the app, offered to every agent as an MCP server, with each entry recording who wrote it | Every agent can read and write the same memory whatever its vendor (owner, I-1) | An existing memory server; memory as files in the project repository only |
-| P-6 | Build and CI | GitHub Actions; `cargo fmt --check`, `cargo clippy -D warnings`, `cargo test`, plus the web formatter, linter and tests | Matches P-1; keeps the CI job names stable | Depends on P-1 |
+| P-6 | Build and CI | GitHub Actions; `cargo fmt --check`, `cargo clippy -D warnings`, `cargo test`, `qmllint` for QML, CMake for the Qt build; Linux (KDE) build first, others added in the D-008 order | Matches P-1; keeps the CI job names stable | Depends on P-1 |
 
 # Open questions
 
@@ -51,9 +51,9 @@ The owner chose on 2026-11-29 to leave these open and to start with the skeleton
 | Q-009 | Bourdieu check, flag 6 | Three separate pains: adjusting to each model, telling models how to talk, models not talking directly. Which comes first? | A: models talk directly (R, I-15); B: one way to talk to every model; C: the app tells models how to talk | 1 | |
 | Q-010 | Claude Code | How far may coordinators control the PC (I-16)? | A: only inside the project's local folder, commands from an allow-list, asked once per new kind of action (R); B: any folder the user grants; C: full desktop control | 2 (M6, THREAT_MODEL) | |
 | Q-011 | Claude Code | Is the UI translated? | A: English first, all text translatable from day one (R); B: English only | 1 | |
-| Q-012 | Claude Code | Which platforms first? | A: Linux, Windows, macOS together (R with P-1); B: one first | 1 | |
+| Q-012 | Claude Code | Which platforms first? | A: Linux, Windows, macOS together; B: one first | 1 | KDE Plasma, then GNOME, then Windows, then macOS (D-008) |
 | Q-013 | Claude Code | GPL version 3 "only" or "or later"? | A: or later (R, the FSF default); B: only | 2 (headers) | |
-| Q-014 | Claude Code | Accept the stack proposals P-1 to P-6? | A: accept all (R); B: accept some; C: other stack | 2 (all code) | |
+| Q-014 | Claude Code | Accept the stack proposals P-1 to P-6? P-1 was revised for KDE first: Qt 6, QML and Kirigami with a Rust core, instead of Tauri | A: accept all, with the revised P-1 (R); B: keep Tauri for P-1, accept the rest; C: other stack | 2 (all code) | |
 | Q-015 | Claude Code | How does the app sign in to AI providers: the user's own subscription through each vendor's tool, API keys, or both (I-3)? | A: both, credentials only in the OS secret store (R); B: API keys only | 2 (M3, THREAT_MODEL) | |
 | Q-016 | Claude Code | Should only agent accounts (a bot user or GitHub App) be allowed to push to this repository? That is the stronger guard behind D-007, set in the repository settings. | A: yes, once the agents have their own accounts (R); B: no, the trailer check is enough | 1 | |
 | Q-017 | Reserved | spare number | | | |
