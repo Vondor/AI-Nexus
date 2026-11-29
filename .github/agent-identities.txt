@@ -1,0 +1,7 @@
+# Co-author e-mail addresses that mark a commit as written by an agent.
+# One per line; lines starting with # are ignored. Changing this file is a
+# human gate (AGENTS.md 3.2): CI reads it from the base branch, so a pull
+# request cannot add itself to it.
+# Add an agent's address only after checking it against the agent's own
+# documentation or a real commit it made (AGENTS.md 7.9).
+noreply@anthropic.com
