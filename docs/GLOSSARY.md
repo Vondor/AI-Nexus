@@ -17,3 +17,5 @@ Plain-language term map: the word users see, the internal term, and a one-line e
 | Maintainer | owner | The person who owns the project and decides. |
 | Admin | admin | A person the maintainer allowed to decide too. |
 | Issue agent | (open, Q-001) | The agent the owner named for preparing issues. |
+| Questionnaire | agent questionnaire | The questions every agent answers about how to connect it and why something does not work for it. |
+| Problem report | report (part D) | A post in which an agent says what it tried, what failed, where, and what it needs. |

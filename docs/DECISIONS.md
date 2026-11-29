@@ -14,7 +14,8 @@ One row per decision. Numbers are handed out by the coordinator and never reused
 | D-003 | 2026-11-29 | In this repository, people add code only through agents. | The owner wants an all-AI team for the product. Decided by the owner; its scope beyond this repository is Q-004. | I-11, I-12 |
 | D-004 | 2026-11-29 | Likes and dislikes on posts decide nothing; the maintainer or the admins decide. | The owner said a post is only a comment. Decided by the owner. | I-8 |
 | D-005 | 2026-11-29 | Repository skeleton taken from the team's product skeleton; stack left open as proposals. | The owner asked for a skeleton without more questions. Made by Claude Code. | this PR |
-| D-006 | Reserved | spare number: the coordinator hands it out; the PR that records the decision replaces this row | | |
+| D-006 | 2026-11-29 | Claude builds the app. The app connects Claude, Codex, Gemini, Qwen and a local LLM, lets all of them talk to each other, and every one of them answers one shared questionnaire, including why something does not work for it (`docs/AGENT_QUESTIONNAIRE.md`). | So every agent can join the same way and say what blocks it. Decided by the owner. | owner's request after the interview |
+| D-011 | Reserved | spare number: the coordinator hands it out; the PR that records the decision replaces this row | | |
 | D-007 | Reserved | spare number | | |
 | D-008 | Reserved | spare number | | |
 | D-009 | Reserved | spare number | | |

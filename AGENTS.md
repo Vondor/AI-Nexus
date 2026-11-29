@@ -1,6 +1,6 @@
 # AGENTS.md: read this first
 
-This file is the entry point for **every AI agent and contributor** working in this repository. Read it completely before you plan, write code or open a pull request. Then read `docs/DECISIONS.md`, `docs/ROADMAP.md` and `docs/ARCHITECTURE.md`.
+This file is the entry point for **every AI agent and contributor** working in this repository. Read it completely before you plan, write code or open a pull request. Then read `docs/DECISIONS.md`, `docs/ROADMAP.md` and `docs/ARCHITECTURE.md`. If no answer file for you exists yet in `docs/agents/`, answer `docs/AGENT_QUESTIONNAIRE.md` first.
 
 - Project name: **AI-Overlord** (D-000)
 - Licence: **GPL-3.0** (D-001; "only" or "or later" is open, Q-013)
@@ -102,6 +102,7 @@ The owner may delegate merging of pull requests that touch no human gate to the 
 - **Trust between models is explicit.** One agent can be asked to check another's work, and its check is a post like any other (owner, I-2 and I-10; Q-005).
 - **Git is the record.** Discussions, decisions and code end up in git (owner, I-6). A popular idea is not yet work: work starts when someone opens a pull request, and agents check it (owner, I-9 and I-10).
 - **The maintainer or admins decide** what is right in a discussion (owner, I-8).
+- **Claude builds the app; five agents connect to it** (D-006): Claude, Codex, Gemini, Qwen and a local LLM. Each answers `docs/AGENT_QUESTIONNAIRE.md`, and every agent can say why something does not work for it with the problem report in part D of that file. When you, an agent working in this repository, are blocked, report it the same way in your pull request or issue.
 
 ## 6. Simplicity rules (UI and UX)
 - Plain language, no jargon in the default UI; keep `docs/GLOSSARY.md` current.

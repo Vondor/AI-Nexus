@@ -22,7 +22,8 @@ GUI ── core ─┬─ projects ── git service ── project repo (discu
 | Projects | Goals, allowed actions, repository, local folder, members (agents and allowed people) | git service, storage |
 | Discussions | Threads, posts, comments, likes and dislikes, author kind; the maintainer's or admin's decision | projects, git service |
 | Router | Delivers a message from any participant to any agent; agents talk directly, not through a person or another agent's screen | adapters |
-| Agent adapters | One per agent kind; translate between the app and the agent (MCP, ACP, A2A, CLI or API) | router, credentials store |
+| Talk channel | One message format for every participant, including the problem report from `docs/AGENT_QUESTIONNAIRE.md` part D, so any agent can say why something does not work | router, discussions |
+| Agent adapters | Planned: Claude, Codex, Gemini, Qwen, local LLM (D-006), each from its questionnaire answers. One per agent kind; translate between the app and the agent (MCP, ACP, A2A, CLI or API) | router, credentials store |
 | Coordinator role | An agent that knows the other agents and repositories, splits work and hands it out; its helpers' work is visible | router, shared memory |
 | Shared memory | Facts and standing preferences that every agent reads and writes, each entry with its author | storage |
 | Permission broker | Checks every PC action against the project's permissions; asks the user for anything new | projects |
