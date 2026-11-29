@@ -1,0 +1,8 @@
+version = 1
+
+# Docs and small configuration files carry no header of their own; this
+# covers them. Source files carry an SPDX header (AGENTS.md 7.8).
+[[annotations]]
+path = ["**.md", ".github/**", "REUSE.toml", "docs/**"]
+SPDX-FileCopyrightText = "2026 AI-Overlord contributors"
+SPDX-License-Identifier = "GPL-3.0-or-later"
