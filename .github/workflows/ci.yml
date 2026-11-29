@@ -24,6 +24,16 @@ jobs:
             git log -1 --format=%B "$c" | grep -q '^Signed-off-by: ' || { echo "missing sign-off: $c"; bad=1; }
           done
           exit $bad
+  agent-made:
+    name: Made by an agent
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Every commit names the agent that wrote it
+        run: .github/scripts/check-agent-made.sh "${{ github.event.pull_request.base.sha }}" "${{ github.event.pull_request.head.sha }}"
   reuse:
     name: Licence headers (REUSE)
     runs-on: ubuntu-latest

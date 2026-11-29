@@ -26,6 +26,7 @@ Keep the whole list and tick what applies:
 - [ ] A data-format change affecting existing user data
 - [ ] A breaking change to a public API or plugin interface
 - [ ] Credentials, cryptography or connections to outside services
+- [ ] Changing `.github/agent-identities.txt`
 - [ ] Code adapted from another project
 - [ ] Author is not the owner's own agent team
 - [ ] A new kind of PC control

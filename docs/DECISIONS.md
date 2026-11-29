@@ -16,7 +16,7 @@ One row per decision. Numbers are handed out by the coordinator and never reused
 | D-005 | 2026-11-29 | Repository skeleton taken from the team's product skeleton; stack left open as proposals. | The owner asked for a skeleton without more questions. Made by Claude Code. | this PR |
 | D-006 | 2026-11-29 | Claude builds the app. The app connects Claude, Codex, Gemini, Qwen and a local LLM, lets all of them talk to each other, and every one of them answers one shared questionnaire, including why something does not work for it (`docs/AGENT_QUESTIONNAIRE.md`). | So every agent can join the same way and say what blocks it. Decided by the owner. | owner's request after the interview |
 | D-011 | Reserved | spare number: the coordinator hands it out; the PR that records the decision replaces this row | | |
-| D-007 | Reserved | spare number | | |
+| D-007 | 2026-11-29 | A CI check (`Made by an agent`) fails any pull request with a commit that does not name its agent, through an `Agent:` trailer or a known agent's co-author address. The address list is read from the base branch and changing it is a human gate. | The owner asked how to detect a person opening a pull request on their own (D-003). This catches it when it is not hidden on purpose; review and the human gates remain the guard. Made by Claude Code; the owner may reject it in review. | owner's question after the interview |
 | D-008 | Reserved | spare number | | |
 | D-009 | Reserved | spare number | | |
 | D-010 | Reserved | spare number | | |
@@ -55,6 +55,6 @@ The owner chose on 2026-11-29 to leave these open and to start with the skeleton
 | Q-013 | Claude Code | GPL version 3 "only" or "or later"? | A: or later (R, the FSF default); B: only | 2 (headers) | |
 | Q-014 | Claude Code | Accept the stack proposals P-1 to P-6? | A: accept all (R); B: accept some; C: other stack | 2 (all code) | |
 | Q-015 | Claude Code | How does the app sign in to AI providers: the user's own subscription through each vendor's tool, API keys, or both (I-3)? | A: both, credentials only in the OS secret store (R); B: API keys only | 2 (M3, THREAT_MODEL) | |
-| Q-016 | Reserved | spare number | | | |
+| Q-016 | Claude Code | Should only agent accounts (a bot user or GitHub App) be allowed to push to this repository? That is the stronger guard behind D-007, set in the repository settings. | A: yes, once the agents have their own accounts (R); B: no, the trailer check is enough | 1 | |
 | Q-017 | Reserved | spare number | | | |
 | Q-018 | Reserved | spare number | | | |
