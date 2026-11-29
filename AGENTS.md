@@ -41,7 +41,7 @@ Work is placed in a stage, never "before or after 1.0": **Alpha** (owner and age
 4. **GUI first** (owner, added after I-4): console tools exist elsewhere; every feature is usable without a terminal.
 5. **Iterative** (owner, I-1): work goes in small rounds that agents review and improve.
 6. **Openness:** open source, open formats, open protocols where they exist.
-7. **Portability:** **[proposal]** Linux, Windows, macOS (order open, Q-012).
+7. **Portability:** KDE Plasma first, then GNOME, then Windows, then macOS (D-008). A feature is done when it works on KDE Plasma; the other platforms follow in that order.
 8. **Speed**, never at the cost of 1 to 3.
 
 ## 3. Boundaries
@@ -88,13 +88,13 @@ The owner may delegate merging of pull requests that touch no human gate to the 
 
 | Area | Proposal (see `docs/DECISIONS.md`) |
 |---|---|
-| Desktop shell and UI | P-1: Tauri 2 (Rust core, web UI in TypeScript) |
-| Core language | P-1: Rust |
+| Desktop shell and UI | P-1: Qt 6 with QML and KDE Kirigami (KDE first, D-008); Tauri 2 kept as the alternative |
+| Core language | P-1: Rust, joined to QML through CXX-Qt |
 | Agent connections | P-2: one adapter per agent; MCP for tools, ACP or A2A where an agent speaks it |
 | Local LLM | P-3: any OpenAI-compatible local endpoint (for example Ollama or llama.cpp server) |
 | Storage | P-4: git repository per project for discussions and decisions; SQLite for the app's index and settings; versioned migrations from day one |
 | Shared memory | P-5: local memory store owned by the app, exposed to every agent as an MCP server |
-| Build and CI | P-6: GitHub Actions; `cargo fmt`, `cargo clippy`, `cargo test`, plus the web formatter and tests |
+| Build and CI | P-6: GitHub Actions; `cargo fmt`, `cargo clippy`, `cargo test`, `qmllint`, CMake; KDE build first |
 | Translation | Q-011 (open) |
 
 ## 5. Domain rules
