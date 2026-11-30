@@ -2,7 +2,7 @@
 
 <!-- Keep this current with every structural change; agents read it before planning. -->
 
-**[proposal]** Nothing here is built yet. This is the agent's proposed shape for the stack in `docs/DECISIONS.md` (P-1 to P-6); it changes when the owner decides Q-014.
+**[proposal]** Nothing here is built yet. This is the agent's proposed shape for the stack in `docs/DECISIONS.md` (P-1 to P-9; details of P-7 to P-9 in `docs/AGENT_REGISTRY.md`); it changes when the owner decides Q-014.
 
 ## Overview
 A desktop app (shell and GUI) talks to a local core. The core holds the projects. Each project points to a git repository and a local folder and carries its goals and permissions. Inside a project, discussions are threads of posts written by people and agents; they are stored as files in the project's git repository. Agents are reached through adapters, one per agent kind, including a local LLM. A coordinator is an agent with a role: it sees the list of agents and repositories and can hand a task to another agent through the router. All agents read and write one shared memory. Any action on the PC goes through the permission broker, which checks it against the project's permissions before it runs.
@@ -24,11 +24,12 @@ GUI ── core ─┬─ projects ── git service ── project repo (discu
 | Router | Delivers a message from any participant to any agent; agents talk directly, not through a person or another agent's screen | adapters |
 | Talk channel | One message format for every participant, including the problem report from `docs/AGENT_QUESTIONNAIRE.md` part D, so any agent can say why something does not work | router, discussions |
 | Agent adapters | Planned: Claude, Codex, Gemini, Qwen, local LLM (D-006), each from its questionnaire answers. One per agent kind; translate between the app and the agent (MCP, ACP, A2A, CLI or API) | router, credentials store |
-| Coordinator role | An agent that knows the other agents and repositories, splits work and hands it out; its helpers' work is visible | router, shared memory |
+| Agent registry | One profile per connected agent: models, where it runs, how to reach it, strengths, limits, status now; offered to every agent as the MCP tools `list_agents` and `ask_agent` (P-7) | adapters, shared memory |
+| Coordinator role | An agent that knows the other agents and repositories, splits work and hands it out by the rules in P-8; its helpers' work is visible | registry, router, shared memory |
 | Shared memory | Facts and standing preferences that every agent reads and writes, each entry with its author | storage |
 | Permission broker | Checks every PC action against the project's permissions; asks the user for anything new | projects |
 | Git service | Clone, branch, commit, pull request for discussions and code | git, credentials store |
-| Credentials store | Provider sign-ins and tokens, kept in the operating system's secret store | OS |
+| Credentials store | Provider sign-ins and tokens, kept in the operating system's secret store: KWallet or GNOME Keyring via Secret Service, Windows Credential Manager, macOS Keychain (P-9) | OS |
 
 ## Data storage
 **[proposal, P-4]** Discussions, posts, decisions and memory exports live as plain text files in the project's git repository, so they are readable without the app. The app keeps a SQLite index and its own settings outside the repository. Every stored format carries a version number; migrations are versioned from the first Beta.

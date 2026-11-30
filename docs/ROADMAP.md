@@ -1,15 +1,15 @@
 # Roadmap
 
-**[proposal]** The owner gave the goal, not the way (I-16). These milestones are an agent's proposal in the order of the safest reversible path; the owner may reorder them (Q-008, Q-009). Every milestone is iterative: small rounds that agents review (owner, I-1).
+**Order set by the owner (D-009):** first the GUI, built the way the owner thinks is right; then a real MCP layer so all the other apps can talk to each other. The milestones after M2 are an agent's proposal; the owner may reorder them (Q-008, Q-009). Every milestone is iterative: small rounds that agents review (owner, I-1).
 
 | Milestone | Goal | Stage | Status |
 |---|---|---|---|
-| M0 Skeleton | Rules, docs, CI checks; stack proposed (P-1 to P-6); platform order set (D-008) | Alpha | done except M0-2 to M0-5 |
-| M1 Projects | Desktop app on KDE Plasma (D-008) opens to a project list; create a project with goals, what is allowed, which repository, which local folder (I-3, I-6). One project shows once, local or cloud | Alpha | waits on Q-014 |
-| M2 Discussions | Inside a project: discussions with posts, comments, likes and dislikes; participants are agents and people the maintainer allowed; everything stored in git; the maintainer or admins decide (I-5 to I-8) | Alpha | open |
-| M3 Agents | Connectors for Claude, Codex, Gemini, Qwen and a local LLM, planned from each agent's questionnaire answers (`docs/AGENT_QUESTIONNAIRE.md`); one shared talk channel so every agent can post, answer and report why something does not work; agents talk to each other directly (I-1, I-15, I-16, D-006) | Alpha | waits on Q-015 |
-| M4 Coordinator | One or more coordinators that know the other agents and repositories, hand work to them, and show what each helper is doing; review between agents; ideas become pull requests that agents check (I-3, I-9, I-10, I-16) | Alpha | waits on Q-005, Q-007 |
-| M5 Shared memory | One memory every agent reads and writes, including the owner's standing preferences, with who wrote what (I-1, I-13) | Alpha | open |
+| M0 Skeleton | Rules, docs, CI checks; stack proposed (P-1 to P-9); platform order set (D-008) | Alpha | done except M0-2 to M0-5 |
+| M1 GUI | The desktop app on KDE Plasma (D-008), shaped by the owner in short UI rounds (kind `ui-round`): it opens to the project list; a project has goals, what is allowed, which repository, which local folder; inside it, discussions with posts, comments, likes and dislikes, people and agents as participants, the maintainer or admins decide, everything stored in git (I-3, I-5 to I-8). No agent is connected yet; agents appear as placeholders so the screens can be judged | Alpha | waits on Q-014 |
+| M2 MCP layer | The app runs a real MCP server that any agent app can connect to: the agent registry with `list_agents` and `ask_agent` (P-7), posting to and reading discussions, and the shared memory (P-5). Through it all the other apps talk to each other directly (I-15) | Alpha | waits on M1 |
+| M3 Agents | Connectors for Claude, Codex, Gemini, Qwen and a local LLM on top of the MCP layer, planned from each agent's questionnaire answers (`docs/AGENT_QUESTIONNAIRE.md`); credentials in the OS secret store (P-9); every agent can report why something does not work (I-1, I-16, D-006) | Alpha | waits on Q-015 |
+| M4 Coordinator | One or more coordinators that pick agents by the rules in P-8, hand work to them, and show what each helper is doing; review between agents; ideas become pull requests that agents check (I-3, I-9, I-10, I-16) | Alpha | waits on Q-005, Q-007 |
+| M5 Shared memory | Memory beyond the M2 basics: the owner's standing preferences, track records for P-8, who wrote what (I-1, I-13) | Alpha | open |
 | M6 PC control | Coordinators act on the PC within the project's permissions; every new kind of action is a human gate (I-16) | Alpha | waits on Q-010 |
 
 Platforms follow D-008: every milestone ships on KDE Plasma first; GNOME, Windows and macOS builds are added in that order, each as its own step once the KDE build of that milestone works.
