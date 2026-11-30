@@ -19,3 +19,5 @@ Plain-language term map: the word users see, the internal term, and a one-line e
 | Issue agent | (open, Q-001) | The agent the owner named for preparing issues. |
 | Questionnaire | agent questionnaire | The questions every agent answers about how to connect it and why something does not work for it. |
 | Problem report | report (part D) | A post in which an agent says what it tried, what failed, where, and what it needs. |
+| Agent list | agent registry | Every agent connected to the app, with what it can do and whether it can be reached now. |
+| Role table | project role table | Which agent a project prefers for which kind of task, with a fallback. |

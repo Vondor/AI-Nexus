@@ -5,7 +5,7 @@ This file is the entry point for **every AI agent and contributor** working in t
 - Project name: **AI-Overlord** (D-000)
 - Licence: **GPL-3.0** (D-001; "only" or "or later" is open, Q-013)
 - Owner: the repository owner (the maintainer), who has the final say (see 3.2).
-- Current stage: **Alpha, skeleton only.** No product code yet; the stack is proposed, not decided (`docs/DECISIONS.md`, P-1 to P-6).
+- Current stage: **Alpha, skeleton only.** No product code yet; the stack is proposed, not decided (`docs/DECISIONS.md`, P-1 to P-9).
 
 This project is built mainly by AI agents that do not remember earlier sessions. Write code, tests, docs and commit messages so that the next agent can continue without guessing.
 
@@ -84,7 +84,7 @@ The owner may delegate merging of pull requests that touch no human gate to the 
 
 ## 4. Technology stack
 
-**Not decided.** The owner gave no stack. `docs/DECISIONS.md` holds the agent's proposals P-1 to P-6 and the matching open questions. Until a D-n row decides an area, no product code is written for it.
+**Not decided.** The owner gave no stack. `docs/DECISIONS.md` holds the agent's proposals P-1 to P-9 and the matching open questions. Until a D-n row decides an area, no product code is written for it.
 
 | Area | Proposal (see `docs/DECISIONS.md`) |
 |---|---|
@@ -95,6 +95,8 @@ The owner may delegate merging of pull requests that touch no human gate to the 
 | Storage | P-4: git repository per project for discussions and decisions; SQLite for the app's index and settings; versioned migrations from day one |
 | Shared memory | P-5: local memory store owned by the app, exposed to every agent as an MCP server |
 | Build and CI | P-6: GitHub Actions; `cargo fmt`, `cargo clippy`, `cargo test`, `qmllint`, CMake; KDE build first |
+| Agent registry and choice | P-7, P-8: registry of agent profiles, read by coordinators through MCP; choice by permissions, availability, the project's role table and track record (`docs/AGENT_REGISTRY.md`) |
+| Credentials | P-9: the OS secret store only (KWallet, GNOME Keyring, Windows Credential Manager, macOS Keychain) |
 | Translation | Q-011 (open) |
 
 ## 5. Domain rules
