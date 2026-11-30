@@ -110,6 +110,7 @@ The owner may delegate merging of pull requests that touch no human gate to the 
 ## 6. Simplicity rules (UI and UX)
 - Plain language, no jargon in the default UI; keep `docs/GLOSSARY.md` current.
 - The first thing the user sees is the project; inside a project, the first thing is its discussions (owner, I-6).
+- Two ways to talk (D-010): **Overview**, where the user just asks and the available AIs choose the best agent and mode, and **Forum**, where the user opens a topic, several agents give their opinions and the user replies to any answer.
 - The user can see what a coordinator's helpers are doing (owner, I-3).
 - One project appears once, whether it lives in the cloud, in a local folder or both (owner, I-3).
 - Basics first; advanced features one deliberate step away.
