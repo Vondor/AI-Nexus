@@ -18,7 +18,7 @@ One row per decision. Numbers are handed out by the coordinator and never reused
 | D-011 | Reserved | spare number: the coordinator hands it out; the PR that records the decision replaces this row | | |
 | D-007 | 2026-11-29 | A CI check (`Made by an agent`) fails any pull request with a commit that does not name its agent, through an `Agent:` trailer or a known agent's co-author address. The address list is read from the base branch and changing it is a human gate. | The owner asked how to detect a person opening a pull request on their own (D-003). This catches it when it is not hidden on purpose; review and the human gates remain the guard. Made by Claude Code; the owner may reject it in review. | owner's question after the interview |
 | D-008 | 2026-11-29 | GUI platform order: KDE Plasma first, then GNOME, then Windows, then macOS. | The owner set the order. Decided by the owner. Answers Q-012. | owner's message after the interview |
-| D-009 | Reserved | spare number | | |
+| D-009 | 2026-11-30 | Build order: first the GUI, the way the owner thinks is right; then a real MCP layer so all the other apps can talk to each other. | The owner set the order. Decided by the owner. | owner's message, 2026-11-30 |
 | D-010 | Reserved | spare number | | |
 
 # Proposals (not decided)
@@ -49,7 +49,7 @@ The owner chose on 2026-11-29 to leave these open and to start with the skeleton
 | Q-004 | Inspiration agent | Does the rule that people add code only through agents (D-003) also bind the apps that teams build inside AI-Overlord? | A: this repository only, a project setting for others (R); B: every project | 2 (permissions model) | |
 | Q-005 | Bourdieu check, flag 5 | How do agents check each other's work when one model is not trusted (I-2, I-10)? | A: any agent can be asked to review; the review is a post (R); B: fixed reviewer roles per project | 2 (M4) | |
 | Q-006 | Inspiration agent | Where exactly does AI-Overlord do better than ChatDev and MetaGPT? | open | 1 | |
-| Q-007 | Bourdieu check, flag 7 | People may not write code (D-003), yet an outsider's idea becomes a pull request (I-10). Who opens it: the outsider's agents, or the project's agents? | A: the outsider's own agents open it, the project's agents check it (R, fits I-10); B: only the project's agents | 2 (M2, M4) | |
+| Q-007 | Bourdieu check, flag 7 | People may not write code (D-003), yet an outsider's idea becomes a pull request (I-10). Who opens it: the outsider's agents, or the project's agents? | A: the outsider's own agents open it, the project's agents check it (R, fits I-10); B: only the project's agents | 2 (M1, M4) | |
 | Q-008 | Bourdieu check, flag 4 | Which of the named differences matter most: direct talk, shared memory, awareness of agents and repos, GUI, discussion structure, PC control, local LLM, iterative work? | the order in AGENTS.md section 2 is the default (R) | 1 | |
 | Q-009 | Bourdieu check, flag 6 | Three separate pains: adjusting to each model, telling models how to talk, models not talking directly. Which comes first? | A: models talk directly (R, I-15); B: one way to talk to every model; C: the app tells models how to talk | 1 | |
 | Q-010 | Claude Code | How far may coordinators control the PC (I-16)? | A: only inside the project's local folder, commands from an allow-list, asked once per new kind of action (R); B: any folder the user grants; C: full desktop control | 2 (M6, THREAT_MODEL) | |
