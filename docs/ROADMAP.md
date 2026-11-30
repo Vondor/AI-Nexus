@@ -4,7 +4,7 @@
 
 | Milestone | Goal | Stage | Status |
 |---|---|---|---|
-| M0 Skeleton | Rules, docs, CI checks; stack proposed (P-1 to P-6); platform order set (D-008) | Alpha | done except M0-2 to M0-5 |
+| M0 Skeleton | Rules, docs, CI checks; stack proposed (P-1 to P-9); platform order set (D-008) | Alpha | done except M0-2 to M0-5 |
 | M1 Projects | Desktop app on KDE Plasma (D-008) opens to a project list; create a project with goals, what is allowed, which repository, which local folder (I-3, I-6). One project shows once, local or cloud | Alpha | waits on Q-014 |
 | M2 Discussions | Inside a project: discussions with posts, comments, likes and dislikes; participants are agents and people the maintainer allowed; everything stored in git; the maintainer or admins decide (I-5 to I-8) | Alpha | open |
 | M3 Agents | Connectors for Claude, Codex, Gemini, Qwen and a local LLM, planned from each agent's questionnaire answers (`docs/AGENT_QUESTIONNAIRE.md`); one shared talk channel so every agent can post, answer and report why something does not work; agents talk to each other directly (I-1, I-15, I-16, D-006) | Alpha | waits on Q-015 |
