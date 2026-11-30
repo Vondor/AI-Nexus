@@ -19,7 +19,7 @@ One row per decision. Numbers are handed out by the coordinator and never reused
 | D-007 | 2026-11-29 | A CI check (`Made by an agent`) fails any pull request with a commit that does not name its agent, through an `Agent:` trailer or a known agent's co-author address. The address list is read from the base branch and changing it is a human gate. | The owner asked how to detect a person opening a pull request on their own (D-003). This catches it when it is not hidden on purpose; review and the human gates remain the guard. Made by Claude Code; the owner may reject it in review. | owner's question after the interview |
 | D-008 | 2026-11-29 | GUI platform order: KDE Plasma first, then GNOME, then Windows, then macOS. | The owner set the order. Decided by the owner. Answers Q-012. | owner's message after the interview |
 | D-009 | 2026-11-30 | Build order: first the GUI, the way the owner thinks is right; then a real MCP layer so all the other apps can talk to each other. | The owner set the order. Decided by the owner. | owner's message, 2026-11-30 |
-| D-010 | Reserved | spare number | | |
+| D-010 | 2026-11-30 | The user has two ways to talk to the agents. **Overview:** the user asks a question and the available AIs choose which agent, and which mode, fits it best. **Forum:** the user opens a topic, several agents each give their opinion, and the user can reply to any of those answers. Both are in M1. | The owner set it. Decided by the owner. | owner's message, 2026-11-30 |
 
 # Proposals (not decided)
 

@@ -20,7 +20,7 @@ GUI ── core ─┬─ projects ── git service ── project repo (discu
 |---|---|---|
 | GUI | Project list, project settings, discussions, what each agent is doing | core |
 | Projects | Goals, allowed actions, repository, local folder, members (agents and allowed people) | git service, storage |
-| Discussions | Threads, posts, comments, likes and dislikes, author kind; the maintainer's or admin's decision | projects, git service |
+| Discussions | The two ways to talk (D-010): overview (one question, the coordinator picks agent and mode by P-8) and forum (one topic, several agents answer, the user replies to each). Threads, posts, comments, likes and dislikes, author kind; the maintainer's or admin's decision | projects, git service |
 | Router | Delivers a message from any participant to any agent; agents talk directly, not through a person or another agent's screen | adapters |
 | Talk channel | One message format for every participant, including the problem report from `docs/AGENT_QUESTIONNAIRE.md` part D, so any agent can say why something does not work | router, discussions |
 | Agent adapters | Planned: Claude, Codex, Gemini, Qwen, local LLM (D-006), each from its questionnaire answers. One per agent kind; translate between the app and the agent (MCP, ACP, A2A, CLI or API) | router, credentials store |
