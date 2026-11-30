@@ -33,7 +33,7 @@ In this order:
 1. **Permissions first.** Only agents allowed in this project, and only for what they are allowed to do. If a task touches data the project marks as local-only, only agents running on this PC qualify.
 2. **Reachable now.** Agents that are signed out, offline or out of quota are skipped, and the coordinator says so in the discussion with the reason.
 3. **The project's role table.** Each project has a small table, editable in the GUI: task kind, preferred agent, fallback. The default table follows the owner's example from the interview (I-1): one agent reviews, one writes code, one prepares issues, one runs tests with the local model and reads the outcome. The user changes it whenever they like.
-4. **Track record.** The app counts, per agent and task kind, how often the work was accepted and how often it came back with a problem report. When two agents fit, the one with the better record for that kind of task wins. This lives in shared memory, so every coordinator sees the same numbers.
+4. **Track record and token usage** (D-012). The app counts, per agent and task kind, how often the work was accepted, how often it came back with a problem report, and how many tokens it took. When two agents fit, the one with the better result per token for that kind of task wins, and the user sees the numbers. This lives in shared memory, so every coordinator sees the same numbers.
 5. **Never check your own work.** The agent that reviews a result is never the one that wrote it (owner, I-2 and I-10; Q-005).
 6. **Say why.** The coordinator posts which agent it chose and the reason in one line, so the user can see it and override it.
 

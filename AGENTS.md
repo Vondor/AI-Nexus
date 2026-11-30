@@ -68,7 +68,7 @@ Work is placed in a stage, never "before or after 1.0": **Alpha** (owner and age
 - Data-format changes that affect existing user data (migrations)
 - Breaking changes to a public API or plugin interface
 - Anything touching credentials, cryptography or connections to outside services (each new AI provider counts)
-- Any new kind of PC control (a new tool that runs commands, moves the mouse, reads or writes outside the project folder)
+- Any new kind of PC control (a new tool that runs commands, moves the mouse, reads or writes outside the project folder, or acts on a local virtual machine, D-015)
 - Changing `.github/agent-identities.txt` (the agent addresses the `Made by an agent` check trusts)
 - Any use of code from other projects
 - A pull request from anyone who is not the owner's own agent team
@@ -112,6 +112,9 @@ The owner may delegate merging of pull requests that touch no human gate to the 
 - The first thing the user sees is the project; inside a project, the first thing is its discussions (owner, I-6).
 - Two ways to talk (D-010): **Overview**, where the user just asks and the available AIs choose the best agent and mode, and **Forum**, where the user opens a topic, several agents give their opinions and the user replies to any answer.
 - The user can see what a coordinator's helpers are doing (owner, I-3).
+- **Project-driven** (D-011): everything starts from a project, and the user adds AIs, roles and local folders or volumes to it. In the overview the user clicks which agents, AIs and roles are needed (D-013).
+- **Token usage is always visible** per agent, task and project (D-012).
+- Workflows and sprints are set up in the GUI (D-014).
 - One project appears once, whether it lives in the cloud, in a local folder or both (owner, I-3).
 - Basics first; advanced features one deliberate step away.
 - No dead ends: every error says what happened and what to do next. An agent that cannot be reached says so and says why.

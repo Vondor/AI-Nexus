@@ -15,11 +15,20 @@ One row per decision. Numbers are handed out by the coordinator and never reused
 | D-004 | 2026-11-29 | Likes and dislikes on posts decide nothing; the maintainer or the admins decide. | The owner said a post is only a comment. Decided by the owner. | I-8 |
 | D-005 | 2026-11-29 | Repository skeleton taken from the team's product skeleton; stack left open as proposals. | The owner asked for a skeleton without more questions. Made by Claude Code. | this PR |
 | D-006 | 2026-11-29 | Claude builds the app. The app connects Claude, Codex, Gemini, Qwen and a local LLM, lets all of them talk to each other, and every one of them answers one shared questionnaire, including why something does not work for it (`docs/AGENT_QUESTIONNAIRE.md`). | So every agent can join the same way and say what blocks it. Decided by the owner. | owner's request after the interview |
-| D-011 | Reserved | spare number: the coordinator hands it out; the PR that records the decision replaces this row | | |
 | D-007 | 2026-11-29 | A CI check (`Made by an agent`) fails any pull request with a commit that does not name its agent, through an `Agent:` trailer or a known agent's co-author address. The address list is read from the base branch and changing it is a human gate. | The owner asked how to detect a person opening a pull request on their own (D-003). This catches it when it is not hidden on purpose; review and the human gates remain the guard. Made by Claude Code; the owner may reject it in review. | owner's question after the interview |
 | D-008 | 2026-11-29 | GUI platform order: KDE Plasma first, then GNOME, then Windows, then macOS. | The owner set the order. Decided by the owner. Answers Q-012. | owner's message after the interview |
 | D-009 | 2026-11-30 | Build order: first the GUI, the way the owner thinks is right; then a real MCP layer so all the other apps can talk to each other. | The owner set the order. Decided by the owner. | owner's message, 2026-11-30 |
 | D-010 | 2026-11-30 | The user has two ways to talk to the agents. **Overview:** the user asks a question and the available AIs choose which agent, and which mode, fits it best. **Forum:** the user opens a topic, several agents each give their opinion, and the user can reply to any of those answers. Both are in M1. | The owner set it. Decided by the owner. | owner's message, 2026-11-30 |
+| D-011 | 2026-11-30 | The app is project-driven. In each project the user adds AIs, roles and local folders or volumes as they like. | The owner set it. Decided by the owner. | owner's messages, 2026-11-30 |
+| D-012 | 2026-11-30 | Token usage is central. The app measures tokens per agent, task and project, shows them, and uses them to judge which AI is best for which task. | The owner set it. Decided by the owner. | owner's messages, 2026-11-30 |
+| D-013 | 2026-11-30 | There is one overview, and in it the user clicks which agents, AIs and roles a project or task needs. This is the overview of D-010. | The owner set it. Decided by the owner. | owner's messages, 2026-11-30 |
+| D-014 | 2026-11-30 | The user can set up workflows and sprints in a project: the steps that take the work to the next level, and which agent or role does each one. | The owner set it. Decided by the owner. | owner's messages, 2026-11-30 |
+| D-015 | 2026-11-30 | The app controls local virtual machines. Each VM action stays inside the project's permissions, and each new kind of VM action is a human gate. | The owner set it. Decided by the owner; the safety limits come from AGENTS.md 3.1 rule 12 and 3.2. | owner's messages, 2026-11-30 |
+| D-016 | 2026-11-30 | MCP servers get rules like in LM Studio: each MCP server is switched on or off per project, and each of its tools is allowed, asked about first, or blocked. | The owner set it. Decided by the owner. | owner's messages, 2026-11-30 |
+| D-017 | Reserved | spare number: the coordinator hands it out; the PR that records the decision replaces this row | | |
+| D-018 | Reserved | spare number | | |
+| D-019 | Reserved | spare number | | |
+| D-020 | Reserved | spare number | | |
 
 # Proposals (not decided)
 
@@ -59,5 +68,5 @@ The owner chose on 2026-11-29 to leave these open and to start with the skeleton
 | Q-014 | Claude Code | Accept the stack proposals P-1 to P-9? P-1 was revised for KDE first: Qt 6, QML and Kirigami with a Rust core, instead of Tauri | A: accept all, with the revised P-1 (R); B: keep Tauri for P-1, accept the rest; C: other stack | 2 (all code) | |
 | Q-015 | Claude Code | How does the app sign in to AI providers: the user's own subscription through each vendor's tool, API keys, or both (I-3)? | A: both, credentials only in the OS secret store (R); B: API keys only | 2 (M3, THREAT_MODEL) | |
 | Q-016 | Claude Code | Should only agent accounts (a bot user or GitHub App) be allowed to push to this repository? That is the stronger guard behind D-007, set in the repository settings. | A: yes, once the agents have their own accounts (R); B: no, the trailer check is enough | 1 | |
-| Q-017 | Reserved | spare number | | | |
+| Q-017 | Claude Code | Which VM software does the app control first (D-015)? | A: libvirt with KVM/QEMU, the usual choice on KDE and GNOME, through its maintained API (R); B: VirtualBox; C: both | 2 (M6) | |
 | Q-018 | Reserved | spare number | | | |

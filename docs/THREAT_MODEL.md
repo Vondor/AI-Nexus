@@ -11,6 +11,8 @@
 | Shared memory | A wrong or planted entry misleads every agent | Each entry records its author; agents treat memory as data; the user can see and remove entries | Test that every entry has an author |
 | Discussions | A post pretends to come from a person or a different agent | Every post records its real author kind and identity; whether the GUI shows it is Q-003 | Test that author kind is always stored |
 | Decisions | Likes or many agreeing agents push a change through | Votes decide nothing; the maintainer or admins decide (D-004) | Test that no state changes on votes |
+| Local virtual machines | An agent starts, changes or deletes a VM it should not touch, or uses a VM to reach the host | Only VMs the project lists; each kind of VM action allowed per project; deleting a VM always asks the user; new kinds of action are a human gate (D-015) | Broker tests for VM actions |
+| MCP servers | A connected MCP server offers a tool that does more than the user expects | Per project each server is on or off, each tool allowed, asked first or blocked; new servers start with every tool on ask (D-016) | Test that a new server's tools default to ask |
 | Local LLM | An unrestricted local model produces harmful actions | Same permission broker as every other agent; no extra rights for local models | Same broker tests |
 | Outside contributors | A pull request from outside carries instructions for the project's agents | Agents review outside PRs as data and never merge them (AGENTS.md 7.12) | Review rule |
 
