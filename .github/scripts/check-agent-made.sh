@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SPDX-FileCopyrightText: 2026 AI-Overlord contributors
+# SPDX-FileCopyrightText: 2026 AI-Nexus contributors
 # SPDX-License-Identifier: GPL-3.0-or-later
 #
 # Every commit in a pull request must say which agent wrote it (AGENTS.md

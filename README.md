@@ -1,4 +1,4 @@
-# AI-Overlord
+# AI-Nexus
 An OpenSource alternative for working with Agents no matter where from.
 
 A desktop app that brings several AI agents, cloud models and a local LLM, into one project, where coordinators hand work to the others, every agent shares one memory, and people and agents meet in discussions backed by git.
