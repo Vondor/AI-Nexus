@@ -23,3 +23,7 @@ Plain-language term map: the word users see, the internal term, and a one-line e
 | Role table | project role table | Which agent a project prefers for which kind of task, with a fallback. |
 | Overview | overview mode | Ask a question; the available AIs choose which agent and mode fit it best (D-010). |
 | Forum | forum mode | Open a topic; several agents give their opinions and the user can reply to each answer (D-010). |
+| Role | role | A job in a project (for example reviewer or tester) that the user gives to an AI. |
+| Workflow, sprint | workflow | The steps that take a project's work to the next level, and who does each (D-014). |
+| Token usage | token count | How much of an AI's allowance a task used (D-012). |
+| MCP server rules | MCP permissions | Per project: which MCP servers are on, and which of their tools are allowed, asked about first, or blocked (D-016). |
