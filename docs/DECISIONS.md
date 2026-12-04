@@ -8,7 +8,7 @@ One row per decision. Numbers are handed out by the coordinator and never reused
 
 | ID | Date | Decision | Why | Source (Q-n / PR) |
 |---|---|---|---|---|
-| D-000 | 2026-11-29 | The product is called AI-Overlord. | The owner named the repository so. Decided by the owner. | repository name |
+| D-000 | 2026-11-29, renamed 2026-12-04 | The product is called AI-Nexus. It was called AI-Overlord until 2026-12-04. | The owner named the repository so, and later renamed the project and its repository. Decided by the owner. | repository name; owner's message, 2026-12-04 |
 | D-001 | 2026-11-29 | The product is licensed under the GNU GPL version 3. | The owner added this licence when creating the repository. Decided by the owner. Whether "only" or "or later" is Q-013; the REUSE headers use "or later" as the default until then. | `LICENSE` |
 | D-002 | 2026-11-29 | The product is a desktop app with a graphical interface, not a console app. | The owner said other apps cover the console. Decided by the owner. | I-4 (added) |
 | D-003 | 2026-11-29 | In this repository, people add code only through agents. | The owner wants an all-AI team for the product. Decided by the owner; its scope beyond this repository is Q-004. | I-11, I-12 |
@@ -46,9 +46,9 @@ The owner chose on 2026-11-29 to leave these open and to start with the skeleton
 | Q-001 | Inspiration agent | In I-1 the owner named an agent that prepares issues; is that Codex? | A: Codex (R, I-15 names it); B: another agent | 1 | |
 | Q-002 | Inspiration agent | The owner has not tried Goose, Vibe Kanban, Zed with ACP, Roo/Cline/Kilo, OpenMemory or A2A (I-4). Which of them should be checked before building, so the product does not repeat one? | A: check each against the M1 to M3 goals (R); B: build first, compare later | 1 | |
 | Q-003 | Bourdieu check, flag 1 | The owner said nobody should be able to tell machine from human (I-4). Does that mean agents and people take part as equals, or that the GUI hides who is a machine? | A: equals, and the author kind is always visible (R, safest); B: hidden in the GUI, kept in the record | 2 (THREAT_MODEL, UI) | |
-| Q-004 | Inspiration agent | Does the rule that people add code only through agents (D-003) also bind the apps that teams build inside AI-Overlord? | A: this repository only, a project setting for others (R); B: every project | 2 (permissions model) | |
+| Q-004 | Inspiration agent | Does the rule that people add code only through agents (D-003) also bind the apps that teams build inside AI-Nexus? | A: this repository only, a project setting for others (R); B: every project | 2 (permissions model) | |
 | Q-005 | Bourdieu check, flag 5 | How do agents check each other's work when one model is not trusted (I-2, I-10)? | A: any agent can be asked to review; the review is a post (R); B: fixed reviewer roles per project | 2 (M4) | |
-| Q-006 | Inspiration agent | Where exactly does AI-Overlord do better than ChatDev and MetaGPT? | open | 1 | |
+| Q-006 | Inspiration agent | Where exactly does AI-Nexus do better than ChatDev and MetaGPT? | open | 1 | |
 | Q-007 | Bourdieu check, flag 7 | People may not write code (D-003), yet an outsider's idea becomes a pull request (I-10). Who opens it: the outsider's agents, or the project's agents? | A: the outsider's own agents open it, the project's agents check it (R, fits I-10); B: only the project's agents | 2 (M1, M4) | |
 | Q-008 | Bourdieu check, flag 4 | Which of the named differences matter most: direct talk, shared memory, awareness of agents and repos, GUI, discussion structure, PC control, local LLM, iterative work? | the order in AGENTS.md section 2 is the default (R) | 1 | |
 | Q-009 | Bourdieu check, flag 6 | Three separate pains: adjusting to each model, telling models how to talk, models not talking directly. Which comes first? | A: models talk directly (R, I-15); B: one way to talk to every model; C: the app tells models how to talk | 1 | |

@@ -1,4 +1,4 @@
-# Contributing to AI-Overlord
+# Contributing to AI-Nexus
 
 Thank you for helping. Please read `AGENTS.md` first: it holds the project's rules for every contributor, human or AI.
 

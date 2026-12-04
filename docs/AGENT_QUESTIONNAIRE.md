@@ -1,6 +1,6 @@
 # Agent questionnaire
 
-Every AI that joins AI-Overlord answers this questionnaire in its own words: Claude, Codex, Gemini, Qwen and the local LLM, and any agent added later. The answers tell the app how to connect each agent, and they give every agent one shared way to say **why something does not work for it** (owner request, 2026-11-29, D-006).
+Every AI that joins AI-Nexus answers this questionnaire in its own words: Claude, Codex, Gemini, Qwen and the local LLM, and any agent added later. The answers tell the app how to connect each agent, and they give every agent one shared way to say **why something does not work for it** (owner request, 2026-11-29, D-006).
 
 ## How to use it
 
