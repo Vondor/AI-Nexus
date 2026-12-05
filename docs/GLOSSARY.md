@@ -12,6 +12,8 @@ Plain-language term map: the word users see, the internal term, and a one-line e
 | Coordinator | coordinator role | An agent that knows the other agents and repositories and hands work to them. A project can have more than one. |
 | Helper | delegated agent | An agent doing work a coordinator handed it. The user can see what it is doing. |
 | Local model | local LLM | An AI model running on the user's own machine. |
+| Models, model library | model library | The screen that lists the local models on this computer and lets the user find, download, remove and pick them (D-019). |
+| Runner | local runner | The program that runs local models, for example LM Studio, Ollama or a llama.cpp server. |
 | Shared memory | memory | What every agent in a project knows, including the owner's standing preferences. |
 | Permissions | project permissions | What agents may do on the PC and in the repository for this project. |
 | Maintainer | owner | The person who owns the project and decides. |
