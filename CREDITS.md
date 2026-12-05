@@ -2,13 +2,13 @@
 
 AI-Nexus is built on other people's work. **Owner (D-019):** the project uses many other maintainers' projects and their AIs, and every one whose code we use is written down here. This file says thank you and tells readers where each part comes from; the licence details for each dependency are in `docs/THIRD_PARTY.md`.
 
-**How to keep it (AGENTS.md 7.13).** The pull request that starts using another project's code (a library, a protocol SDK, adapted code) adds its row here in the same pull request. Keep one row per project; when we stop using one, move its row to "Used before". A project is credited from the moment the owner approves it, even before its code enters the build.
+**How to keep it (AGENTS.md 7.13).** The pull request that starts using another project's code (a library, a protocol SDK, adapted code) adds its row here in the same pull request. Keep one row per project; when we stop using one, move its row to "Used before". A project is credited from the moment it is proposed. **Status** is `proposed` (waits for the owner), `approved` (the owner said yes, not yet in the build) or `in use`.
 
 ## Projects whose code we use
 
-| Project | Maintainer | Repository | Licence | What AI-Nexus uses it for | Since |
+| Project | Maintainer | Repository | Licence | What we use it for | Status |
 |---|---|---|---|---|---|
-| genai | Jeremy Chone | [github.com/jeremychone/rust-genai](https://github.com/jeremychone/rust-genai) | MIT OR Apache-2.0 | One library for talking to AI models: local runners (LM Studio, Ollama, llama.cpp, vLLM) and cloud model APIs (OpenAI, Anthropic, Gemini and more), including token counts (P-12) | approved 2026-12-05 (D-019, Q-025) |
+| genai | Jeremy Chone | [github.com/jeremychone/rust-genai](https://github.com/jeremychone/rust-genai) | MIT OR Apache-2.0 | One library for talking to AI models: local runners (LM Studio, Ollama, llama.cpp, vLLM) and cloud model APIs (OpenAI, Anthropic, Gemini and more), including token counts (P-12) | approved (owner, 2026-12-05, Q-025) |
 
 ## AIs we work with
 
