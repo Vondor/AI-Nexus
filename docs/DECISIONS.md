@@ -29,6 +29,7 @@ One row per decision. Numbers are handed out by the coordinator and never reused
 | D-018 | Reserved | spare number | | |
 | D-019 | Reserved | spare number | | |
 | D-020 | Reserved | spare number | | |
+| D-023 | 2026-12-05 | AI-Nexus is for advanced users only: maintainers who know what AI can do and what it can break. Settings and rules these users can change are preferred over fixed limits, within the principles and boundaries. Features are tested against such a user, not against a newcomer (AGENTS.md 1 and 6). | The owner set it while answering Q-020. Decided by the owner. | owner's messages, 2026-12-05 |
 
 # Proposals (not decided)
 
