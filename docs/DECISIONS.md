@@ -29,6 +29,7 @@ One row per decision. Numbers are handed out by the coordinator and never reused
 | D-018 | Reserved | spare number | | |
 | D-019 | Reserved | spare number | | |
 | D-020 | Reserved | spare number | | |
+| D-022 | 2026-12-05 | The app must work with a weak local model of about 4 billion parameters as the project's coordinator, not only as a helper. With such a coordinator every feature still routes tasks, picks agents and models, handles permission prompts, keeps the project view correct and makes valid tool and MCP calls, or it fails gracefully: it stops, leaves the user's data and machine untouched and says in plain words what went wrong and what to do next. It never ends silently wrong. Permission checks and tool-call checks live in the app's code, never in the model's judgment. | Owner: the app must be tested with the weakest 4B model, as coordinator, so it works for everyone and not only with frontier models. Decided by the owner. Baseline model is Q-046. | owner's messages, 2026-12-05; issue #30 |
 
 # Proposals (not decided)
 
@@ -70,3 +71,4 @@ The owner chose on 2026-11-29 to leave these open and to start with the skeleton
 | Q-016 | Claude Code | Should only agent accounts (a bot user or GitHub App) be allowed to push to this repository? That is the stronger guard behind D-007, set in the repository settings. | A: yes, once the agents have their own accounts (R); B: no, the trailer check is enough | 1 | |
 | Q-017 | Claude Code | Which VM software does the app control first (D-015)? | A: libvirt with KVM/QEMU, the usual choice on KDE and GNOME, through its maintained API (R); B: VirtualBox; C: both | 2 (M6) | |
 | Q-018 | Reserved | spare number | | | |
+| Q-046 | Claude Code | Which ~4B model is the baseline for D-022? | A: run every scenario on several current 4B models (in December 2026: Qwen3.5 4B, Gemma 4 E4B, Phi-4 Mini) and the weakest result counts (R); B: one fixed model, named by the owner and revised once a year | 1 | |
