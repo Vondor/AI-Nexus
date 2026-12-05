@@ -13,6 +13,7 @@ Plain-language term map: the word users see, the internal term, and a one-line e
 | Helper | delegated agent | An agent doing work a coordinator handed it. The user can see what it is doing. |
 | Local model | local LLM | An AI model running on the user's own machine. |
 | Shared memory | memory | What every agent in a project knows, including the owner's standing preferences. |
+| App user | technical user, service account | The separate account on the computer that the app and its agents work as, so they cannot reach what the person did not give them (D-017). |
 | Permissions | project permissions | What agents may do on the PC and in the repository for this project. |
 | Maintainer | owner | The person who owns the project and decides. |
 | Admin | admin | A person the maintainer allowed to decide too. |

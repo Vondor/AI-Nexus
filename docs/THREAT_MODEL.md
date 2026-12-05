@@ -5,6 +5,7 @@
 | Asset | Threat | Mitigation | Test or check |
 |---|---|---|---|
 | User's PC and files | An agent runs a harmful command or writes outside the project folder | Permission broker checks every action against the project's permissions; new kinds of action ask the user; each new kind is a human gate (AGENTS.md 3.2) | Property tests on the broker; no PC action without a broker call (lint or review rule) |
+| User's whole account | A bug or a manipulated agent reaches everything the logged-in person can reach (home folder, other projects, the person's browser sign-ins) | The app and its agents run as their own OS user (D-017); that user reaches only folders added to a project (P-10) | Test that the app user cannot read a folder no project holds; test that removing a folder from a project removes the access |
 | Permissions | Text from another agent, a web page, a file or a comment tells an agent to widen its permissions (prompt injection) | Permissions change only through the GUI by a person; agent output is data | Test that no message type can change permissions |
 | Provider credentials | Tokens leak into prompts, logs, git or another agent | OS secret store only; adapters read them, nothing else does; logs redact them | Test that logs and stored files never contain a configured secret |
 | Repository and code | An untrusted model's code is merged unchecked | Another agent reviews; merge is a human gate unless the owner delegates it (Q-005) | CI required checks; review post recorded |
