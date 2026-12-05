@@ -68,15 +68,29 @@ Already proposed in P-1 (`docs/DECISIONS.md`): **Rust** for the core (registry, 
 
 All three vendors forbid a third-party app from using, storing or passing on the sign-in tokens of the user's plan. So the app **never reads, copies or stores a plan sign-in**. It starts the vendor's own, unmodified tool, which uses the sign-in it keeps for itself, and reads that tool's output. The OS secret store (P-9) holds API keys only. The user signs in through the vendor's own sign-in window, never through a form of ours.
 
+### We use libraries, not integrations of our own
+
+**Owner (2026-12-05):** we do not program our own MCP layer or our own integration for Gemini, Claude or ChatGPT; we use maintained libraries that other people look after.
+
+**[proposal]** So the app has no per-vendor adapter code. Three libraries cover the three ways an AI joins (each is a new dependency and a human gate):
+
+| How the AI joins | Library (checked 2026-12-05) | Who maintains it |
+|---|---|---|
+| An agent app signed in with the user's plan (this section) | **Agent Client Protocol (ACP)**, official Rust library `agent-client-protocol` 5.6.1, Apache-2.0, plus the public ACP agent registry, which lists ready adapters and how to install them | the ACP project (agentclientprotocol on GitHub); each adapter by its publisher |
+| Any agent app that wants to use AI-Nexus (the app's own MCP server, M2) | official MCP Rust SDK `rmcp` 3.12.1, Apache-2.0 | the Model Context Protocol project |
+| A model reached with an API key, or a local model | one multi-provider library, proposed in P-12 (`docs/LOCAL_MODELS.md`, PR 26) | its own maintainers |
+
+An agent with no ACP support is shown as "not supported yet" with that reason; we do not write an adapter for it.
+
 ### How each one is reached
 
-| App | Signed in with | How a coordinator hands it work | How the person talks to it | What it reports about usage |
+| App | Signed in with | How a coordinator hands it work (through ACP) | How the person talks to it | What the vendor's tool reports about usage |
 |---|---|---|---|---|
-| **Codex** (CLI, IDE extension and desktop app) | ChatGPT plan, or an API key | `codex exec --json` for one task; `codex app-server` (JSON-RPC over stdio, the interface Codex's own rich clients use) for a longer conversation with approvals | its own app, or through AI-Nexus | tokens per turn (`turn.completed` → `usage`: input, cached input, output, reasoning output); plan windows through app-server's `account/rateLimits/updated` (short and long window, percent used, reset time) |
-| **Claude desktop app** | Claude plan | The desktop app has no interface for outside control. Work goes to Claude through the Claude Code command-line tool (`claude -p --output-format stream-json`), which is the same engine as the desktop app's Code tab. Whether that may use the plan or needs an API key is Q-023 | the desktop app itself, which joins as an **MCP client** of AI-Nexus's MCP server (M2) and so sees `list_agents`, `ask_agent`, discussions and shared memory | tokens and an estimated cost per run (`usage`, `total_cost_usd`); plan windows (5-hour and 7-day percent used, reset time) only in an interactive session's status line data, not in `-p` runs; a hit limit shows as a `rate_limit` error |
-| **Google Antigravity** (app, IDE, CLI `agy`) | Google account plan (Free, AI Pro, AI Ultra); no own API key | `agy -p --output-format json` (or `stream-json`); also speaks ACP (`agy acp`). The user signs in once in an interactive `agy` session; headless runs reuse it | the Antigravity app, which can also use AI-Nexus's MCP server (Streamable HTTP only) | tokens per run (`usage`: input, output, thinking, cache read, total); no documented way to read the plan's quota |
+| **Codex** (CLI, IDE extension and desktop app) | ChatGPT plan, or an API key | the Codex ACP adapter from the ACP registry, which runs Codex itself (Codex also has `codex exec --json` and `codex app-server` for scripts) | its own app, or through AI-Nexus | tokens per turn (`turn.completed` → `usage`: input, cached input, output, reasoning output); plan windows through app-server's `account/rateLimits/updated` (short and long window, percent used, reset time) |
+| **Claude desktop app** | Claude plan | The desktop app has no interface for outside control. Work goes to Claude through the "Claude Agent" ACP adapter from the registry, which runs Claude Code, the same engine as the desktop app's Code tab. It is built on the Agent SDK, so whether it may use the plan or needs an API key is Q-023 | the desktop app itself, which joins as an **MCP client** of AI-Nexus's MCP server (M2) and so sees `list_agents`, `ask_agent`, discussions and shared memory | tokens and an estimated cost per run (`usage`, `total_cost_usd`); plan windows (5-hour and 7-day percent used, reset time) only in an interactive session's status line data, not in `-p` runs; a hit limit shows as a `rate_limit` error |
+| **Google Antigravity** (app, IDE, CLI `agy`) | Google account plan (Free, AI Pro, AI Ultra); no own API key | Antigravity speaks ACP itself (`agy acp`; listed in the ACP registry); Google's FAQ allows wrapping it through ACP. The user signs in once in an interactive `agy` session, and later runs reuse it | the Antigravity app, which can also use AI-Nexus's MCP server (Streamable HTTP only) | tokens per run (`usage`: input, output, thinking, cache read, total); no documented way to read the plan's quota |
 
-Gemini (D-006) is reached the same way: Google moved individual Gemini CLI users to the Antigravity CLI in June 2026. With a Gemini API key from Google AI Studio the app can instead talk to the model directly.
+Gemini (D-006) is reached the same way (the ACP registry also lists Gemini CLI, and Qwen Code): Google moved individual Gemini CLI users to the Antigravity CLI in June 2026. With a Gemini API key the model is reached through P-12's library instead.
 
 ### What the vendors allow (checked 2026-12-05)
 
@@ -97,5 +111,6 @@ The plan sign-ins live in the person's own profile (`~/.codex`, `~/.claude`, `~/
 - Anthropic, Claude Code legal and compliance: https://code.claude.com/docs/en/legal-and-compliance
 - Anthropic, Claude Code headless mode: https://code.claude.com/docs/en/headless ; status line data: https://code.claude.com/docs/en/statusline ; desktop app: https://code.claude.com/docs/en/desktop
 - OpenAI, Codex authentication: https://learn.chatgpt.com/docs/auth ; non-interactive mode: https://learn.chatgpt.com/docs/non-interactive-mode ; app-server: https://learn.chatgpt.com/docs/app-server
+- ACP: https://agentclientprotocol.com/registry ; Rust library: https://docs.rs/crate/agent-client-protocol/ ; MCP Rust SDK: https://docs.rs/crate/rmcp
 - Google, Antigravity FAQ: https://antigravity.google/docs/faq ; headless mode: https://antigravity.google/docs/cli/headless
 - Reported Antigravity suspensions (user reports, not confirmed by Google): https://www.layer3labs.io/guides/antigravity-third-party-tools-ban
