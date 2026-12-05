@@ -22,6 +22,8 @@ This project is built mainly by AI agents that do not remember earlier sessions.
 2. The user has to tell models how to talk with each other.
 3. The models do not talk to each other directly; today one model has to relay for the others.
 
+**Owner (2026-12-05):** AI-Nexus is for advanced users only: maintainers who know what AI can do and what it can break. Prefer settings and rules these users can change over fixed limits, within the principles and boundaries below.
+
 **Owner (I-1, I-5, I-6):** every agent knows about the other agents and the git repositories, and all of them share one memory. Everybody can talk with everybody: agents with agents, the maintainer and invited people with agents. Behind everything is git.
 
 **[proposal] Success looks like this:** a user creates a project (goals, what is allowed, which repository, which local folder), opens a discussion, and a coordinator hands parts of the work to other agents, including the local model, while the user can see what each agent is doing; the result lands in git as a pull request.
@@ -119,7 +121,7 @@ The owner may delegate merging of pull requests that touch no human gate to the 
 - Basics first; advanced features one deliberate step away.
 - No dead ends: every error says what happened and what to do next. An agent that cannot be reached says so and says why.
 - Accessible: keyboard-operable, screen-reader labels, sufficient contrast, scalable text.
-- Every feature passes the everyday-user test: could someone new use it correctly on the first try?
+- Every feature passes the expert test (owner, 2026-12-05): could a maintainer who knows what AI can do and break use it correctly on the first try? Plain words and clear error messages still apply.
 
 ## 7. How to work here
 
