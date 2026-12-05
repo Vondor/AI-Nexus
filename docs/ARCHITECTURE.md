@@ -18,7 +18,7 @@ GUI ── core ─┬─ projects ── git service ── project repo (discu
 ## Components
 | Component | Responsibility | Depends on |
 |---|---|---|
-| GUI | Project list, project settings, discussions, what each agent is doing | core |
+| GUI | Three-part main window (D-021, P-14, `docs/UI_PROJECT_VIEW.md`): project list, the conversation with the project's one coordinator and the models it uses, threads and outputs; project settings; AI accounts; what each agent is doing | core |
 | Projects | Goals, allowed actions, repository, local folder, members (agents and allowed people) | git service, storage |
 | Discussions | The two ways to talk (D-010): overview (one question, the coordinator picks agent and mode by P-8) and forum (one topic, several agents answer, the user replies to each). Threads, posts, comments, likes and dislikes, author kind; the maintainer's or admin's decision | projects, git service |
 | Router | Delivers a message from any participant to any agent; agents talk directly, not through a person or another agent's screen | adapters |
