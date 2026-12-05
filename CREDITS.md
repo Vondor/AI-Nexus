@@ -2,7 +2,7 @@
 
 **Owner (2026-12-05):** AI-Nexus builds on many other maintainers' projects and their AIs. Every outside project whose code we use, or plan to use, is named here with its maintainers, so their work is credited. Licence and approval details for each direct dependency stay in `docs/THIRD_PARTY.md`.
 
-Status: **proposed** (named in a proposal, not added yet), **in use** (added after the owner's approval).
+Status: **proposed** (named in a proposal, not added yet), **approved** (the owner said yes, not in the build yet), **in use** (in the build).
 
 | Project | Maintainer | Repository | Licence | What we use it for | Status |
 |---|---|---|---|---|---|
