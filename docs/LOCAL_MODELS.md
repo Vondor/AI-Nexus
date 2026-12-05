@@ -2,7 +2,9 @@
 
 **Owner (D-019):** AI-Nexus supports local LLMs. For that, and for the cloud models (Gemini, Claude, ChatGPT) too, it uses an existing library that other people maintain, instead of programming its own connection or its own MCP code. The library understands what the app needs; its upkeep is someone else's job (owner, I-13).
 
-**[proposal, P-12]** Everything below is a proposal by Claude Code (2026-12-05). Adding any library is a human gate (AGENTS.md 3.2) and waits for the owner; no code builds on it before Q-014 and Q-025 are answered.
+**Owner (Q-025):** the library for talking to models is `genai`. It is credited in `CREDITS.md` and recorded in `docs/THIRD_PARTY.md`.
+
+**[proposal, P-12]** The rest below is a proposal by Claude Code (2026-12-05). No code builds on it before Q-014 is answered.
 
 ## 1. The short version
 
@@ -22,7 +24,7 @@ Checked on crates.io and docs.rs on 2026-12-05. Re-check versions before adding,
 
 | Library | Version, date | Licence | Maintained by | What it covers | Fit |
 |---|---|---|---|---|---|
-| **`genai`** ([repo](https://github.com/jeremychone/rust-genai), [docs](https://docs.rs/crate/genai)) | 0.7.7, 2026-12-03 | MIT OR Apache-2.0 | one main maintainer, active, frequent releases | One chat API across about 35 providers: OpenAI, Anthropic, Gemini, Ollama (native API), Groq, xAI, DeepSeek, Mistral, Bedrock and more; any OpenAI-compatible endpoint through a custom endpoint, which covers LM Studio, llama.cpp server and vLLM; streaming; tool calls; **token counts normalised across providers** (prompt, completion, total) | **Recommended.** It does only what the app needs (talk to models) and leaves agents, coordinators and memory to AI-Nexus. Normalised token counts serve D-012 directly. Risk: one main maintainer, pre-1.0, so expect breaking changes between minor versions |
+| **`genai`, chosen by the owner** ([repo](https://github.com/jeremychone/rust-genai), [docs](https://docs.rs/crate/genai)) | 0.7.7, 2026-12-03 | MIT OR Apache-2.0 | one main maintainer, active, frequent releases | One chat API across about 35 providers: OpenAI, Anthropic, Gemini, Ollama (native API), Groq, xAI, DeepSeek, Mistral, Bedrock and more; any OpenAI-compatible endpoint through a custom endpoint, which covers LM Studio, llama.cpp server and vLLM; streaming; tool calls; **token counts normalised across providers** (prompt, completion, total) | **Chosen (Q-025).** It does only what the app needs (talk to models) and leaves agents, coordinators and memory to AI-Nexus. Normalised token counts serve D-012 directly. Risk: one main maintainer, pre-1.0, so expect breaking changes between minor versions |
 | `rig-core` ([repo](https://github.com/0xPlaygrounds/rig), [docs](https://docs.rs/crate/rig-core)) | 0.47.2, 2026-12-02 | MIT | a company team (0xPlaygrounds), active, larger community | Providers including OpenAI, Anthropic, Gemini, Ollama; plus its own agent framework, retrieval, vector stores | Alternative. More people behind it, but it brings its own idea of what an agent is, which overlaps with AI-Nexus's coordinator, registry and memory. Also pre-1.0 |
 | `async-openai` ([repo](https://github.com/64bit/async-openai)) | 0.43.0, 2026-11-01 | MIT | community, active | The OpenAI API only; works with every OpenAI-compatible local runner | Too narrow: Claude and Gemini would need code of our own, which D-019 rules out |
 
