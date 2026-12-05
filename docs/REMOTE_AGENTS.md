@@ -2,7 +2,7 @@
 
 **Owner (D-024, 2026-12-05):** for safety, people may want AI-Nexus on their own PC but the agent apps (Codex, Claude, Antigravity and others) on a virtual machine or another computer. So the app must reach AIs that run somewhere else.
 
-**[proposal] P-15.** Made by Claude Code on 2026-12-05. Facts checked on the projects' own pages on that date (sources at the end). Nothing here is decided; open points are Q-050 to Q-052 in `docs/DECISIONS.md`. It builds on P-11 (`docs/AGENT_REGISTRY.md` section 5): agents join through ACP, the vendor's own tool keeps its sign-in, and we write no connector of our own.
+**[proposal] P-15.** Made by Claude Code on 2026-12-05. Facts checked on the projects' own pages on that date (sources at the end). Nothing here is decided except Q-050: **the owner chose VMs the app manages (D-015) and any computer reachable by SSH first; rented cloud machines come after the first full release (Gold).** Open points are Q-051 and Q-052 in `docs/DECISIONS.md`. It builds on P-11 (`docs/AGENT_REGISTRY.md` section 5): agents join through ACP, the vendor's own tool keeps its sign-in, and we write no connector of our own.
 
 ## 1. In one picture
 
