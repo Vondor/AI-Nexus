@@ -35,7 +35,7 @@ GUI ── core ─┬─ projects ── git service ── project repo (discu
 **[proposal, P-4]** Discussions, posts, decisions and memory exports live as plain text files in the project's git repository, so they are readable without the app. The app keeps a SQLite index and its own settings outside the repository. Every stored format carries a version number; migrations are versioned from the first Beta.
 
 ## Who runs what on the PC
-**Owner (D-017):** the app and its agents work as their own OS user, not as the person who is logged in. **[proposal, P-10]** The GUI runs as the person; the core, the permission broker, the agent adapters, the MCP servers the app starts, git and VM control run as the app user `ai-nexus`. The app user can reach only the folders added to a project (D-011), each one granted once with the administrator password. One app user serves all projects (owner, Q-018). Open: Q-019 to Q-022.
+**Owner (D-017):** the app and its agents work as their own OS user, not as the person who is logged in. **[proposal, P-10]** The GUI runs as the person; the core, the permission broker, the agent adapters, the MCP servers the app starts, git and VM control run as the app user `ai-nexus`. The app user can reach only the folders added to a project (D-011), each one granted once with the administrator password. One app user serves all projects (owner, Q-018), and it gets read and write on a folder as soon as the person adds it to a project (owner, Q-019). Open: Q-020 to Q-022.
 
 ## Boundaries
 - The core runs no command and touches no file outside the project's local folder unless the permission broker allows it.
