@@ -9,7 +9,10 @@ Plain-language term map: the word users see, the internal term, and a one-line e
 | Post, comment | post | One message in a discussion. Records its author and whether that author is a person or an agent. |
 | Like, dislike | vote | A reaction on a post. It decides nothing (D-004). |
 | Agent | agent | An AI that takes part in a project, for example a cloud model or a local LLM. |
-| Coordinator | coordinator role | An agent that knows the other agents and repositories and hands work to them. A project can have more than one. |
+| Coordinator | coordinator role | An agent that knows the other agents and repositories and hands work to them. Each project has exactly one, chosen by the owner (D-021); several projects mean several coordinators. |
+| Thread | delegated task | One part of a project's work that the coordinator handed to an agent, shown in the right panel with its agent, model and state (D-021, P-14). |
+| Model | model | The AI model an agent runs on for a task. Order: project, then agent, then model (D-021). |
+| AI accounts | agent credentials | Where the owner sets, once for the whole app, how each AI signs in and its key (P-14, P-9). |
 | Helper | delegated agent | An agent doing work a coordinator handed it. The user can see what it is doing. |
 | Local model | local LLM | An AI model running on the user's own machine. |
 | Shared memory | memory | What every agent in a project knows, including the owner's standing preferences. |
