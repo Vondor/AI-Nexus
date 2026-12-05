@@ -27,7 +27,7 @@ GUI ── core ─┬─ projects ── git service ── project repo (discu
 | Agent registry | One profile per connected agent: models, where it runs, how to reach it, strengths, limits, status now; offered to every agent as the MCP tools `list_agents` and `ask_agent` (P-7) | adapters, shared memory |
 | Coordinator role | An agent that knows the other agents and repositories, splits work and hands it out by the rules in P-8; its helpers' work is visible | registry, router, shared memory |
 | Shared memory | Facts and standing preferences that every agent reads and writes, each entry with its author | storage |
-| Permission broker | Checks every PC action against the project's permissions; asks the user for anything new | projects |
+| Permission broker | Checks every PC action and every call to the app's own tools against the AI's permission grid in the project (D-020, P-13, `docs/AI_PERMISSIONS.md`); shows change sets for cells on "Ask first"; writes each agent app's own permission settings from the grid when it starts the agent; asks the user for anything new | projects |
 | Git service | Clone, branch, commit, pull request for discussions and code | git, credentials store |
 | Credentials store | Provider sign-ins and tokens, kept in the operating system's secret store: KWallet or GNOME Keyring via Secret Service, Windows Credential Manager, macOS Keychain (P-9) | OS |
 
