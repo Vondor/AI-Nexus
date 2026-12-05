@@ -28,3 +28,4 @@ Plain-language term map: the word users see, the internal term, and a one-line e
 | Token usage | token count | How much of an AI's allowance a task used (D-012). |
 | MCP server rules | MCP permissions | Per project: which MCP servers are on, and which of their tools are allowed, asked about first, or blocked (D-016). |
 | Plan sign-in | subscription agent | An AI app the user signs in to with their own paid or free plan instead of an API key, for example Codex, the Claude desktop app or Antigravity (D-018). The app starts that vendor's own tool and never sees the sign-in. |
+| On another machine or VM | remote agent | An agent app that runs on a virtual machine or another computer; AI-Nexus reaches it over SSH (D-024). |

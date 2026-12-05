@@ -82,6 +82,8 @@ All three vendors forbid a third-party app from using, storing or passing on the
 
 An agent with no ACP support is shown as "not supported yet" with that reason; we do not write an adapter for it.
 
+Any of these agents can also run on a virtual machine or another computer; the app then reaches it over SSH (D-024, P-15, `docs/REMOTE_AGENTS.md`).
+
 ### How each one is reached
 
 | App | Signed in with | How a coordinator hands it work (through ACP) | How the person talks to it | What the vendor's tool reports about usage |
