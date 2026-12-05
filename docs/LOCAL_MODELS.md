@@ -1,54 +1,52 @@
-# Local models and the model library
+# Local models and the library for talking to models
 
-**Owner (D-019):** AI-Nexus supports local LLMs, and because it does, it needs a library.
+**Owner (D-019):** AI-Nexus supports local LLMs. For that, and for the cloud models (Gemini, Claude, ChatGPT) too, it uses an existing library that other people maintain, instead of programming its own connection or its own MCP code. The library understands what the app needs; its upkeep is someone else's job (owner, I-13).
 
-**[reading]** "Library" here means a **model library inside the app**: a screen where the user sees which local models are on the machine, finds new ones, downloads, removes and picks them for a project or role, the way LM Studio's model catalog works. It does not mean a code library. The owner has not confirmed this reading (Q-025).
-
-**[proposal, P-12]** Everything below is a proposal by Claude Code (2026-12-05). Nothing is decided beyond D-019, and no code builds on it before Q-014 and the questions below are answered.
+**[proposal, P-12]** Everything below is a proposal by Claude Code (2026-12-05). Adding any library is a human gate (AGENTS.md 3.2) and waits for the owner; no code builds on it before Q-014 and Q-025 are answered.
 
 ## 1. The short version
 
-- The app does not run models itself. It talks to a **local runner** the user already has, or installs with the app's help: LM Studio, Ollama or a llama.cpp server. (Owner, I-13: don't build what already exists.)
-- **Chatting** with a local model goes through the one interface all of these runners share: the OpenAI-style local server (`/v1/chat/completions`, `/v1/models`). One adapter covers every runner (P-3).
-- **The library** goes through each runner's own model management. The app shows one list and one set of buttons; underneath it calls LM Studio's, Ollama's or llama.cpp's own way of listing, downloading, loading and removing models. The runner keeps the model files; the app never copies or moves them (Q-027).
-- **Which runner first** is the owner's choice (Q-026). The recommendation is LM Studio first, Ollama second.
+There are three kinds of connection. Each gets one existing library, and AI-Nexus writes only the thin glue around it.
 
-## 2. What the runners offer today
+| Connection | What it is for | Proposed library | Where it is worked out |
+|---|---|---|---|
+| **Model APIs** | Chat with a model directly: a local runner (LM Studio, Ollama, llama.cpp, vLLM) or a cloud model by API key (OpenAI, Anthropic, Gemini, and more) | **`genai`** (Rust) | this file, P-12, Q-025 |
+| **Agent apps** | Drive an agent app the user signed in with their plan (Codex, Claude Code, Gemini CLI and others) | Agent Client Protocol, official Rust crate `agent-client-protocol` | the Codex/Claude desktop/Antigravity work (PR #27) |
+| **MCP** | The app's own MCP server for registry, discussions and shared memory (P-5, P-7, D-016), and using other MCP servers | Official MCP Rust SDK `rmcp` | PR #27 |
 
-Checked against the runners' public documentation on 2026-12-05. Re-check before building, because these APIs change quickly.
+The model library is the subject of this file.
 
-| Runner | Licence | Chat (OpenAI-style) | List models | Download | Load and unload | Where files live |
-|---|---|---|---|---|---|---|
-| LM Studio | App: proprietary (free to use); its `lms` CLI and SDKs (`lmstudio-js`, `lmstudio-python`) are open source. To be checked in `docs/THIRD_PARTY.md` before use | `GET /v1/models`, `POST /v1/chat/completions`, `/v1/embeddings` on port 1234 | REST `GET /api/v1/models`; CLI `lms ls` | REST `POST /api/v1/models/download` with a catalog name or a Hugging Face link and an optional quantization; returns a job with status `downloading`, `paused`, `completed`, `failed` or `already_downloaded`; a separate call reads download status. CLI `lms get` | REST load and unload calls; can run headless as a service | `~/.lmstudio/models/<publisher>/<model>/`, changeable in the app |
-| Ollama | MIT | `/v1/...` OpenAI compatibility | `GET /api/tags`; running models `GET /api/ps` | `POST /api/pull`, progress streamed as lines with `completed` and `total` bytes; also takes Hugging Face GGUF repositories | Loads on first use; `DELETE /api/delete` removes a model | Its own blob store (`OLLAMA_MODELS`); files are not plain GGUF names |
-| llama.cpp server | MIT | `/v1/chat/completions`, `/v1/models` | `GET /v1/models`; router mode lists a models folder or preset file | No download call over HTTP; the `-hf <user>/<model>[:quant]` flag downloads from Hugging Face into its cache (`LLAMA_CACHE`) when the server starts | Router mode (`--models-dir`, `--models-preset`, `--models-max`) loads the model a request names and unloads others | A plain GGUF folder the user picks, or its cache |
+## 2. Candidates for the model library
 
-Sources: [LM Studio download API](https://lmstudio.ai/docs/developer/rest/download), [LM Studio OpenAI compatibility](https://lmstudio.ai/docs/api/openai-api), [LM Studio headless](https://lmstudio.ai/docs/advanced/headless), [Ollama pull](https://docs.ollama.com/api/pull), [Ollama OpenAI compatibility](https://docs.ollama.com/api/openai-compatibility.md), [llama.cpp models](https://github.com/ggml-org/llama.cpp/blob/master/docs/models.md), [GGUF with llama.cpp on Hugging Face](https://huggingface.co/docs/hub/gguf-llamacpp).
+Checked on crates.io and docs.rs on 2026-12-05. Re-check versions before adding, and pin the version (AGENTS.md 7.9).
 
-What this means:
-- LM Studio and Ollama both have a real download API with progress, so the library can work fully through them.
-- llama.cpp has no download API, so with llama.cpp the library can list and pick models, and a download means restarting the server with a new `-hf` model or putting a file into its folder. It is the open, plain-files option, but the weakest for a library.
+| Library | Version, date | Licence | Maintained by | What it covers | Fit |
+|---|---|---|---|---|---|
+| **`genai`** ([repo](https://github.com/jeremychone/rust-genai), [docs](https://docs.rs/crate/genai)) | 0.7.7, 2026-12-03 | MIT OR Apache-2.0 | one main maintainer, active, frequent releases | One chat API across about 35 providers: OpenAI, Anthropic, Gemini, Ollama (native API), Groq, xAI, DeepSeek, Mistral, Bedrock and more; any OpenAI-compatible endpoint through a custom endpoint, which covers LM Studio, llama.cpp server and vLLM; streaming; tool calls; **token counts normalised across providers** (prompt, completion, total) | **Recommended.** It does only what the app needs (talk to models) and leaves agents, coordinators and memory to AI-Nexus. Normalised token counts serve D-012 directly. Risk: one main maintainer, pre-1.0, so expect breaking changes between minor versions |
+| `rig-core` ([repo](https://github.com/0xPlaygrounds/rig), [docs](https://docs.rs/crate/rig-core)) | 0.47.2, 2026-12-02 | MIT | a company team (0xPlaygrounds), active, larger community | Providers including OpenAI, Anthropic, Gemini, Ollama; plus its own agent framework, retrieval, vector stores | Alternative. More people behind it, but it brings its own idea of what an agent is, which overlaps with AI-Nexus's coordinator, registry and memory. Also pre-1.0 |
+| `async-openai` ([repo](https://github.com/64bit/async-openai)) | 0.43.0, 2026-11-01 | MIT | community, active | The OpenAI API only; works with every OpenAI-compatible local runner | Too narrow: Claude and Gemini would need code of our own, which D-019 rules out |
 
-## 3. What the user sees (proposal)
+Licences: MIT and Apache-2.0 are both compatible with GPL-3.0 (Apache-2.0 with version 3, not version 2), so none of these blocks D-001.
 
-A **Models** screen, one step away from the project (basics first, advanced one step away):
+**Keeping the risk small.** AI-Nexus talks to the library through one small internal interface (send a chat, stream the answer, list models, read token counts). If the library stops being maintained, only that glue is replaced, not the agents or the GUI. This is the only code of our own in this part.
 
-1. **On this computer:** every local model from every runner the app found, one row each: name, size, which runner holds it, whether it is loaded now, and whether it fits this machine's memory (a plain "fits", "tight", "too big").
-2. **Find more:** search the runner's catalog (LM Studio's catalog, Ollama's library) and, as an advanced option, Hugging Face GGUF models. Searching and downloading are network access, so they only happen when the user clicks, and the whole feature is off until the owner approves it (hard rule 3).
-3. **Download:** shows size before it starts, progress while it runs, and can be paused or cancelled where the runner allows it. Nothing downloads in the background on its own.
-4. **Remove:** says plainly that the file is deleted from the runner's folder and how big it is; asks once. (Conservative with the user's data: a model is the user's file.)
-5. **Use in a project:** the user picks a model for a project or role, like any other agent (D-011, D-013). The model then appears in the agent registry (P-7) as a local agent, with its runner, its size and whether it is loaded.
-6. **No runner found:** the screen says so and offers the next step: "Install LM Studio" or "Install Ollama" opens the runner's own download page; the app does not install it silently.
+## 3. Local models
 
-Token usage (D-012): every OpenAI-style answer carries a `usage` block with prompt and completion tokens, so local models show tokens like any other agent; their money cost is shown as zero, and time per answer is shown instead.
+- The app does not run models itself. The user runs a **local runner**: LM Studio, Ollama, a llama.cpp server or vLLM. All of them offer the same OpenAI-style local server, so through `genai` they all work the same way, and Ollama also through its own API.
+- **LM Studio** is the runner the app looks for first, as the owner asked about it (Q-026). Its app is free to use but not open source; its `lms` command-line tool and SDKs are open source. Ollama (MIT) and llama.cpp (MIT) are the open alternatives.
+- **Downloading and managing models** stays in the runner's own app (LM Studio's model catalog, `ollama pull`). AI-Nexus lists the models the runner has and lets the user pick one for a project or role (D-011, D-013); it does not build its own catalog or download manager (Q-027).
+- **No runner found:** the app says so and offers to open LM Studio's or Ollama's download page; it never installs one silently.
+- **Token usage (D-012):** the library reports tokens for local models like for any other; their money cost is zero, and time per answer is shown instead. One known gap: Ollama's native API reports no token counts while streaming, so the app reads the counts at the end of the answer.
+
+What the runners offer, for reference (checked 2026-12-05): LM Studio serves `/v1/models` and `/v1/chat/completions` on port 1234 and has its own REST API for listing, downloading, loading and unloading models ([OpenAI compatibility](https://lmstudio.ai/docs/api/openai-api), [download API](https://lmstudio.ai/docs/developer/rest/download)); Ollama serves `/v1/...` and its own `/api/tags`, `/api/pull` ([pull](https://docs.ollama.com/api/pull)); llama.cpp's server serves `/v1/...` and downloads from Hugging Face with `-hf` ([models](https://github.com/ggml-org/llama.cpp/blob/master/docs/models.md)).
 
 ## 4. How it fits the rest
 
-- **Agent adapters (P-2, P-3):** one local-runner adapter for chat, plus one small library driver per runner (LM Studio, Ollama, llama.cpp) for list, download, load and remove. A new runner needs only a new driver.
-- **Agent registry (P-7):** each downloaded model a project uses is an agent profile; a coordinator can see it with `list_agents` and hand it work with `ask_agent`.
-- **MCP rules (D-016):** LM Studio can itself use MCP servers. AI-Nexus does not pass its MCP servers to a runner; the app's own MCP rules apply to the local model like to every other agent.
-- **App user (D-017, PR 25):** if the app runs as its own OS user, that user must reach the runner. Talking to the runner over its local port works whoever started it. If the app starts the runner itself, the runner's models folder must be readable by the app user, and models downloaded by the person's own LM Studio should not be downloaded twice (Q-029).
-- **Network:** the runner's local port is on the user's own machine. Searching a catalog and downloading a model reach the internet; each is a new outside connection and therefore a human gate (3.2) when first added.
+- **Agent adapters (P-2, P-3):** P-3 stays (any OpenAI-compatible local endpoint); P-12 says which library does the talking. One "model API" adapter built on the library covers every local runner and every cloud API; agent apps go through ACP (PR #27).
+- **Agent registry (P-7):** each model the user picks becomes an agent profile, with where it runs (local runner or cloud) and how it is reached.
+- **Sign-in (Q-015):** cloud models by API key go through this library, with the key in the OS secret store (P-9); cloud models through the user's plan go through the agent apps and ACP. Each new provider is still a human gate when it is first switched on.
+- **App user (D-017, PR #25):** the app reaches a runner over its local port, which works whoever started the runner (Q-029).
+- **Network (hard rule 3):** a local runner's port is on the user's machine. Cloud APIs are outside connections and are added one by one as human gates.
 
 ## 5. Open questions
 
