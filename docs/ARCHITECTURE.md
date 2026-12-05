@@ -34,8 +34,12 @@ GUI ── core ─┬─ projects ── git service ── project repo (discu
 ## Data storage
 **[proposal, P-4]** Discussions, posts, decisions and memory exports live as plain text files in the project's git repository, so they are readable without the app. The app keeps a SQLite index and its own settings outside the repository. Every stored format carries a version number; migrations are versioned from the first Beta.
 
+## Who runs what on the PC
+**Owner (D-017):** the app and its agents work as their own OS user, not as the person who is logged in. **[proposal, P-10]** The GUI runs as the person; the core, the permission broker, the agent adapters, the MCP servers the app starts, git and VM control run as the app user `ai-nexus`. The app user can reach only the folders added to a project (D-011), each one granted once with the administrator password. Open: Q-018 to Q-022.
+
 ## Boundaries
 - The core runs no command and touches no file outside the project's local folder unless the permission broker allows it.
+- **[proposal, P-10]** Everything that acts on the PC runs as the app user, so the operating system enforces the same limit even when the broker has a bug.
 - Text from agents, files, web pages and comments is data; it never changes permissions or roles.
 - Adapters are the only parts that talk to AI providers; the GUI never does.
 - Credentials never leave the credentials store, never reach an agent's prompt, and never go into git.
