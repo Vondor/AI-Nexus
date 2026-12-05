@@ -10,7 +10,7 @@
 | M3 Agents | Connectors for Claude, Codex, Gemini, Qwen and a local LLM on top of the MCP layer, planned from each agent's questionnaire answers (`docs/AGENT_QUESTIONNAIRE.md`); credentials in the OS secret store (P-9); real token counts from each agent (D-012); every agent can report why something does not work (I-1, I-16, D-006) | Alpha | waits on Q-015 |
 | M4 Coordinator | One or more coordinators that pick agents by the rules in P-8 (token usage included, D-012), run the project's workflows and sprints (D-014), hand work to them, and show what each helper is doing; review between agents; ideas become pull requests that agents check (I-3, I-9, I-10, I-16) | Alpha | waits on Q-005, Q-007 |
 | M5 Shared memory | Memory beyond the M2 basics: the owner's standing preferences, track records for P-8, who wrote what (I-1, I-13) | Alpha | open |
-| M6 PC control | Coordinators act on the PC and on local virtual machines (D-015) within the project's permissions; every new kind of action is a human gate (I-16) | Alpha | waits on Q-010, Q-017, Q-018 to Q-022 (the app's own OS user, D-017) |
+| M6 PC control | Coordinators act on the PC and on local virtual machines (D-015) within the project's permissions; every new kind of action is a human gate (I-16) | Alpha | waits on Q-010, Q-017, Q-019 to Q-022 (the app's own OS user, D-017) |
 
 Platforms follow D-008: every milestone ships on KDE Plasma first; GNOME, Windows and macOS builds are added in that order, each as its own step once the KDE build of that milestone works.
 
