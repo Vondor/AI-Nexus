@@ -27,3 +27,7 @@ Plain-language term map: the word users see, the internal term, and a one-line e
 | Workflow, sprint | workflow | The steps that take a project's work to the next level, and who does each (D-014). |
 | Token usage | token count | How much of an AI's allowance a task used (D-012). |
 | MCP server rules | MCP permissions | Per project: which MCP servers are on, and which of their tools are allowed, asked about first, or blocked (D-016). |
+| What this AI may do | AI permission grid | Per AI in a project: for each thing, whether the AI may read, add, change, delete or use it; everything off until switched on (D-020, `docs/AI_PERMISSIONS.md`). |
+| Ask first | ask | The AI prepares a change and the person confirms it before it happens. |
+| Not offered | not offered | A right the app never gives to an AI, or one that makes no sense for that thing. |
+| Change set | change set | What an AI wants to change, shown to the person before it applies; in a repository this is the pull request. |
