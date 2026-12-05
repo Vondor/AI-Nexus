@@ -122,11 +122,11 @@ Agents need their vendor's servers and sometimes package registries; they do not
 
 ## 7. Questions for the owner
 
-Numbers are handed out by the coordinator when these go into `docs/DECISIONS.md`.
+Recorded as Q-047 to Q-049 in `docs/DECISIONS.md`.
 
-1. **Where do agents edit a git project?** A: in the app's own clone; the person gets the work as a pull request or by fetching, and the person's own checkout is never written (R, closes F-1); B: directly in the person's folder, with every change set shown first.
-2. **Should every agent run in its own sandbox inside the app user, even if an agent app then loses a feature** (for example a tool that wants the whole home folder)? A: yes, an agent that cannot run sandboxed is shown as "not supported yet" with the reason (R); B: allow it unsandboxed with a red warning.
-3. **How long does a right given through "Ask first" last by default?** A: once; the person can pick "this task", "1 hour" or "always" in the same dialog (R); B: for the current task.
+1. **(Q-047) Where do agents edit a git project?** A: in the app's own clone; the person gets the work as a pull request or by fetching, and the person's own checkout is never written (R, closes F-1); B: directly in the person's folder, with every change set shown first.
+2. **(Q-048) Should every agent run in its own sandbox inside the app user, even if an agent app then loses a feature** (for example a tool that wants the whole home folder)? A: yes, an agent that cannot run sandboxed is shown as "not supported yet" with the reason (R); B: allow it unsandboxed with a red warning.
+3. **(Q-049) How long does a right given through "Ask first" last by default?** A: once; the person can pick "this task", "1 hour" or "always" in the same dialog (R); B: for the current task.
 
 ## Sources (checked 2026-12-05)
 
